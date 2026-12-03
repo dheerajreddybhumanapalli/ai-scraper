@@ -73,7 +73,12 @@ def test_demo_seed_is_idempotent():
     call_command("seed_demo", stdout=open("/dev/null", "w"))
     from scraper.models import Source
 
-    assert Source.objects.filter(slug="demo-transactions").count() == 1
+    assert Source.objects.count() == 3
+    assert set(Source.objects.values_list("slug", flat=True)) == {
+        "demo-transactions",
+        "demo-vendor-payments",
+        "demo-licenses",
+    }
     source = Source.objects.get(slug="demo-transactions")
     assert source.steps.count() == 1
     assert source.schema.columns

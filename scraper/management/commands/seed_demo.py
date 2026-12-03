@@ -39,18 +39,21 @@ config already encodes these calls; when running in agent mode perform them
 in the same order. Report the number of ingested documents and finish.
 """
 
+# (name, slug, category, schedule frequency)
+DEMO_SOURCES = [
+    ("Demo Campaign Contributions", "demo-transactions", "campaign_finance", Frequency.DAILY),
+    ("Demo Vendor Payments", "demo-vendor-payments", "misc", Frequency.WEEKLY),
+    ("Demo Liquor Licenses", "demo-licenses", "licenses", Frequency.MONTHLY),
+]
+
 
 class Command(BaseCommand):
-    help = "Create or update the demo source used for smoke tests."
+    help = "Create or update the demo sources used for smoke tests and screenshots."
 
     def handle(self, *args, **options):
         base_url = os.environ.get("DEMO_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
         csv_url = f"{base_url}/api/demo/records.csv"
 
-        schema, _ = SourceSchema.objects.update_or_create(
-            name="demo-transactions",
-            defaults={"schema_type": "generic", "columns": SCHEMA_COLUMNS},
-        )
         transformation, _ = Transformation.objects.update_or_create(
             name="demo-normalize",
             defaults={
@@ -62,49 +65,55 @@ class Command(BaseCommand):
             name="demo-guidance",
             defaults={
                 "content": "Extract one record per row. Preserve the id column exactly.",
-                "description": "Reusable extraction guidance for the demo source.",
+                "description": "Reusable extraction guidance for the demo sources.",
             },
         )
-        source, _ = Source.objects.update_or_create(
-            name="Demo Transactions",
-            defaults={
-                "start_url": csv_url,
-                "category": "misc",
-                "download_type": "csv",
-                "schema": schema,
-                "transformation": transformation,
-                "ai_prompt": ai_prompt,
-                "config": {
-                    "periodic": True,
-                    "frequency": "daily",
-                    "pipeline": [
-                        {"tool": "http_request", "args": {"url": csv_url}},
-                        {"tool": "parse_response", "args": {}},
-                        {
-                            "tool": "transform_data",
-                            "args": {"operations_json": json.dumps(OPERATIONS)},
-                        },
-                        {"tool": "ingest_data", "args": {"recreate_index": True}},
-                    ],
+
+        for name, slug, category, frequency in DEMO_SOURCES:
+            schema, _ = SourceSchema.objects.update_or_create(
+                name=f"{slug}-schema",
+                defaults={"schema_type": "generic", "columns": SCHEMA_COLUMNS},
+            )
+            source, _ = Source.objects.update_or_create(
+                slug=slug,
+                defaults={
+                    "name": name,
+                    "start_url": csv_url,
+                    "category": category,
+                    "download_type": "csv",
+                    "schema": schema,
+                    "transformation": transformation,
+                    "ai_prompt": ai_prompt,
+                    "config": {
+                        "periodic": True,
+                        "pipeline": [
+                            {"tool": "http_request", "args": {"url": csv_url}},
+                            {"tool": "parse_response", "args": {}},
+                            {
+                                "tool": "transform_data",
+                                "args": {"operations_json": json.dumps(OPERATIONS)},
+                            },
+                            {"tool": "ingest_data", "args": {"recreate_index": True}},
+                        ],
+                    },
                 },
-            },
-        )
-        step, _ = Step.objects.update_or_create(
-            source=source,
-            order=1,
-            defaults={"name": "fetch-transform-ingest", "step_type": StepType.CUSTOM},
-        )
-        Prompt.objects.update_or_create(
-            step=step,
-            order=1,
-            defaults={
-                "name": "objective",
-                "prompt": STEP_PROMPT,
-                "purpose": PromptPurpose.INSTRUCTION,
-            },
-        )
-        Schedule.objects.update_or_create(
-            source=source,
-            defaults={"frequency": Frequency.DAILY, "is_enabled": False},
-        )
-        self.stdout.write(self.style.SUCCESS(f"Demo source ready: {source.slug} -> {csv_url}"))
+            )
+            step, _ = Step.objects.update_or_create(
+                source=source,
+                order=1,
+                defaults={"name": "fetch-transform-ingest", "step_type": StepType.CUSTOM},
+            )
+            Prompt.objects.update_or_create(
+                step=step,
+                order=1,
+                defaults={
+                    "name": "objective",
+                    "prompt": STEP_PROMPT,
+                    "purpose": PromptPurpose.INSTRUCTION,
+                },
+            )
+            Schedule.objects.update_or_create(
+                source=source,
+                defaults={"frequency": frequency, "is_enabled": False},
+            )
+            self.stdout.write(self.style.SUCCESS(f"Demo source ready: {source.slug} -> {csv_url}"))
