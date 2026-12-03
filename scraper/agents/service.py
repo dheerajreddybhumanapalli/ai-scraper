@@ -24,7 +24,9 @@ class AgentService:
         self.source = source
         self.memory = memory or Memory()
         self.fetcher = fetcher or Fetcher(proxy_url=source.proxy_url, user_agent=source.user_agent)
-        self.elastic = elastic or ElasticService()
+        self.elastic = elastic or ElasticService(
+            sink_dir=getattr(settings, "ES_FALLBACK_DIR", "") or None
+        )
         self.llm = llm or LLMService()
 
     def _job_dir(self, job):

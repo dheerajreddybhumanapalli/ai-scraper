@@ -106,6 +106,10 @@ ELASTICSEARCH_URL = env("ELASTICSEARCH_URL", "http://localhost:9200")
 ELASTICSEARCH_USERNAME = env("ELASTICSEARCH_USERNAME", "")
 ELASTICSEARCH_PASSWORD = env("ELASTICSEARCH_PASSWORD", "")
 ES_INDEX_PREFIX = env("ES_INDEX_PREFIX", "records")
+# When set, documents are upserted into <dir>/<index>.jsonl instead of a cluster.
+# The demo settings point this at a local directory so no services are required.
+ES_FALLBACK_DIR = env("ES_FALLBACK_DIR", "")
+MEMORY_BACKEND = env("MEMORY_BACKEND", "redis")
 
 # --- LLM ---------------------------------------------------------------------
 LLM_API_KEY = env("LLM_API_KEY", "")

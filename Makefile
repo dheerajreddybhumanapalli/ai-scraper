@@ -30,6 +30,16 @@ fmt:
 seed:
 	$(MANAGE) seed_demo
 
+demo:
+	$(MANAGE) migrate --settings=config.settings.demo --noinput
+	$(MANAGE) seed_demo --settings=config.settings.demo
+	@echo "Demo ready. Create an admin user with:"
+	@echo "  python manage.py createsuperuser --settings=config.settings.demo"
+	@echo "Then run: make demo-run"
+
+demo-run:
+	$(MANAGE) runserver 0.0.0.0:8000 --settings=config.settings.demo
+
 up:
 	docker compose up -d --build
 
@@ -39,4 +49,4 @@ down:
 logs:
 	docker compose logs -f web worker
 
-.PHONY: install migrate run worker beat test lint fmt seed up down logs
+.PHONY: install migrate run worker beat test lint fmt seed demo demo-run up down logs
