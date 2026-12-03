@@ -9,3 +9,4 @@ staticfiles/
 htmlcov/
 *.sqlite3
 test-media/
+.hermes/
