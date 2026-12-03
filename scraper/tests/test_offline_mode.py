@@ -52,7 +52,12 @@ def test_memory_local_backend_behaves_like_redis(settings):
 
 @pytest.mark.django_db
 @responses.activate
-@override_settings(ES_FALLBACK_DIR=None, MEMORY_BACKEND="local", ES_INDEX_PREFIX="demo-records")
+@override_settings(
+    ES_FALLBACK_DIR=None,
+    MEMORY_BACKEND="local",
+    ES_INDEX_PREFIX="demo-records",
+    LLM_API_KEY="",
+)
 def test_demo_settings_run_without_any_external_service(monkeypatch, tmp_path, settings):
     """The demo settings path: real fetcher, real transform, local memory and sink."""
     settings.ES_FALLBACK_DIR = str(tmp_path / "index")

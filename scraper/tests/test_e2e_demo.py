@@ -1,3 +1,6 @@
+import csv
+import io
+
 import fakeredis
 import pytest
 import responses
@@ -82,3 +85,12 @@ def test_demo_seed_is_idempotent():
     source = Source.objects.get(slug="demo-transactions")
     assert source.steps.count() == 1
     assert source.schema.columns
+
+
+def test_demo_csv_endpoint_quotes_currency(client):
+    response = client.get("/api/demo/records.csv")
+    assert response.status_code == 200
+    rows = list(csv.DictReader(io.StringIO(response.content.decode())))
+    assert [row["id"] for row in rows] == ["1", "2", "3"]
+    assert rows[0]["amount"] == "$1,000.00"
+    assert rows[1]["amount"] == "($250.50)"

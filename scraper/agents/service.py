@@ -112,3 +112,8 @@ class AgentService:
             result = tools_by_name[name].invoke(args)
             if isinstance(result, str) and result.startswith("Error"):
                 raise RuntimeError(f"Pipeline item {index} ({name}) failed: {result}")
+        context = get_context()
+        context.summary = (
+            f"Pipeline completed {len(self.source.pipeline)} steps; "
+            f"{context.counters.get('ingested', 0)} documents ingested"
+        )

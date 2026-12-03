@@ -89,7 +89,7 @@ class ElasticService:
                 stored[self._local_id(document, id_fn)] = document
         for document in documents:
             stored[self._local_id(document, id_fn)] = document
-        lines = [json.dumps(stored[key], default=str) for key in sorted(stored)]
+        lines = [json.dumps(document, default=str) for document in stored.values()]
         path.write_text("\n".join(lines) + ("\n" if lines else ""))
         return len(documents)
 

@@ -31,16 +31,36 @@ def extract_json(text):
 
 
 class LLMService:
+    """OpenAI-compatible chat client.
+
+    The underlying client is created on first use, so constructing the service (for
+    example in pipeline mode, or in a demo without credentials) never requires a key.
+    """
+
     def __init__(self, model=None, api_key=None, base_url=None, temperature=0):
         self.model = model or settings.LLM_MODEL
-        self.client = ChatOpenAI(
-            model=self.model,
-            api_key=api_key or settings.LLM_API_KEY,
-            base_url=base_url or settings.LLM_BASE_URL,
-            temperature=temperature,
-            timeout=120,
-            max_retries=2,
-        )
+        self._api_key = api_key
+        self._base_url = base_url
+        self._temperature = temperature
+        self._client = None
+
+    @property
+    def client(self):
+        if self._client is None:
+            api_key = self._api_key or settings.LLM_API_KEY
+            if not api_key:
+                raise LLMError(
+                    "LLM_API_KEY is not set; agent mode needs an OpenAI-compatible endpoint"
+                )
+            self._client = ChatOpenAI(
+                model=self.model,
+                api_key=api_key,
+                base_url=self._base_url or settings.LLM_BASE_URL,
+                temperature=self._temperature,
+                timeout=120,
+                max_retries=2,
+            )
+        return self._client
 
     def chat(self, messages):
         response = self.client.invoke(messages)

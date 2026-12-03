@@ -1,3 +1,6 @@
+import csv
+import io
+
 from django.conf import settings
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
@@ -12,16 +15,17 @@ def health(request):
 
 
 def demo_records(request):
-    """Small deterministic CSV used by the demo source and end-to-end tests."""
+    """Small deterministic CSV used by the demo sources and end-to-end tests."""
     rows = [
         {"id": "1", "name": "Alpha Holdings", "amount": "$1,000.00", "date": "2024-01-15"},
         {"id": "2", "name": "Beta LLC", "amount": "($250.50)", "date": "2024-02-20"},
         {"id": "3", "name": "Gamma Inc", "amount": "$75", "date": "2024-03-01"},
     ]
-    lines = ["id,name,amount,date"]
-    for row in rows:
-        lines.append(",".join([row["id"], row["name"], row["amount"], row["date"]]))
-    return HttpResponse("\n".join(lines) + "\n", content_type="text/csv")
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=["id", "name", "amount", "date"])
+    writer.writeheader()
+    writer.writerows(rows)
+    return HttpResponse(buffer.getvalue(), content_type="text/csv")
 
 
 def _authorized(request):
