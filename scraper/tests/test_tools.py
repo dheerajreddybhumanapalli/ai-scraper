@@ -50,9 +50,10 @@ def test_shared_memory_roundtrip():
     context = make_context()
     set_context(context)
     try:
-        assert shared_memory.invoke(
-            {"action": "set", "key": "rows", "value": "[1, 2]"}
-        ) == '{"stored": "rows"}'
+        assert (
+            shared_memory.invoke({"action": "set", "key": "rows", "value": "[1, 2]"})
+            == '{"stored": "rows"}'
+        )
         assert shared_memory.invoke({"action": "get", "key": "rows"}) == "[1, 2]"
         assert shared_memory.invoke({"action": "keys"}) == '["rows"]'
     finally:

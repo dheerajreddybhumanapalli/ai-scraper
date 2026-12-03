@@ -1,7 +1,5 @@
 from pathlib import Path
 
-from django.conf import settings
-
 
 class Browser:
     """Thin Selenium wrapper. Imported lazily so tests never need Chrome."""

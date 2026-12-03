@@ -25,7 +25,12 @@ def test_full_pipeline(rows):
             {"operation": "lower", "columns": ["name"]},
             {"operation": "map", "column": "amount", "type": "currency"},
             {"operation": "map", "column": "date", "type": "date"},
-            {"operation": "split", "column": "City", "separator": ", ", "targets": ["city", "state"]},
+            {
+                "operation": "split",
+                "column": "City",
+                "separator": ", ",
+                "targets": ["city", "state"],
+            },
             {"operation": "dedupe", "columns": ["name", "date", "amount"]},
             {"operation": "sort", "by": ["name"]},
             {"operation": "filter", "column": "amount", "op": "gt", "value": 0},

@@ -144,7 +144,9 @@ def op_filter(records, op):
     if name not in COMPARATORS:
         raise ValueError(f"Unknown filter operator: {name!r}")
     _require(op, "value")
-    return [record for record in records if COMPARATORS[name](record.get(op["column"]), op["value"])]
+    return [
+        record for record in records if COMPARATORS[name](record.get(op["column"]), op["value"])
+    ]
 
 
 def op_dedupe(records, op):

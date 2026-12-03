@@ -43,9 +43,7 @@ def test_bulk_upsert_uses_id_function(monkeypatch):
 
     monkeypatch.setattr(elastic_module.helpers, "bulk", fake_bulk)
     service = ElasticService(client=FakeClient())
-    count = service.upsert(
-        "rec-demo", [{"a": 1}, {"a": 2}], id_fn=lambda doc: f"id-{doc['a']}"
-    )
+    count = service.upsert("rec-demo", [{"a": 1}, {"a": 2}], id_fn=lambda doc: f"id-{doc['a']}")
     assert count == 2
     assert captured["actions"][0]["_id"] == "id-1"
     assert captured["actions"][1]["_source"] == {"a": 2}

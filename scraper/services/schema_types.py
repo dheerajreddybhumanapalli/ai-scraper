@@ -257,9 +257,7 @@ def es_mapping(columns):
 def to_es_document(record):
     document = {}
     for key, value in record.items():
-        if isinstance(value, datetime):
-            document[key] = value.isoformat()
-        elif isinstance(value, date):
+        if isinstance(value, datetime) or isinstance(value, date):
             document[key] = value.isoformat()
         elif isinstance(value, Decimal):
             document[key] = float(value)

@@ -1,4 +1,5 @@
 """Base settings. Everything environment-specific comes from env vars."""
+
 import os
 from pathlib import Path
 

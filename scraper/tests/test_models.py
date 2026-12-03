@@ -1,9 +1,11 @@
-import pytest
 from datetime import timedelta
+
+import pytest
 from django.db import IntegrityError
 from django.utils import timezone
 
 from scraper.models import (
+    Frequency,
     Job,
     JobStatus,
     Prompt,
@@ -13,7 +15,6 @@ from scraper.models import (
     SourceSchema,
     Step,
     Transformation,
-    Frequency,
 )
 
 
@@ -82,7 +83,10 @@ def test_schema_inheritance_deep_merges_columns():
     child = SourceSchema.objects.create(
         name="child",
         base=base,
-        columns=[{"name": "amount", "type": "number", "doc": "override"}, {"name": "date", "type": "date"}],
+        columns=[
+            {"name": "amount", "type": "number", "doc": "override"},
+            {"name": "date", "type": "date"},
+        ],
     )
     columns = child.get_columns()
     assert [c["name"] for c in columns] == ["id", "amount", "date"]

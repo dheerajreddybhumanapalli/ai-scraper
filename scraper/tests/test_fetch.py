@@ -1,6 +1,6 @@
 import responses
 
-from scraper.services.fetch import FetchError, Fetcher
+from scraper.services.fetch import Fetcher, FetchError
 
 
 def make_fetcher(**kwargs):

@@ -37,9 +37,7 @@ class ElasticService:
             actions.append(action)
         if not actions:
             return 0
-        succeeded, _errors = helpers.bulk(
-            self.client, actions, refresh=True, raise_on_error=False
-        )
+        succeeded, _errors = helpers.bulk(self.client, actions, refresh=True, raise_on_error=False)
         return succeeded
 
     def count(self, index):

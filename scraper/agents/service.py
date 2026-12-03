@@ -23,9 +23,7 @@ class AgentService:
     def __init__(self, source, memory=None, fetcher=None, elastic=None, llm=None):
         self.source = source
         self.memory = memory or Memory()
-        self.fetcher = fetcher or Fetcher(
-            proxy_url=source.proxy_url, user_agent=source.user_agent
-        )
+        self.fetcher = fetcher or Fetcher(proxy_url=source.proxy_url, user_agent=source.user_agent)
         self.elastic = elastic or ElasticService()
         self.llm = llm or LLMService()
 
@@ -51,9 +49,7 @@ class AgentService:
                 step=step,
                 memory=self.memory,
                 fetcher=self.fetcher,
-                browser=Browser(
-                    proxy_url=self.source.proxy_url, user_agent=self.source.user_agent
-                ),
+                browser=Browser(proxy_url=self.source.proxy_url, user_agent=self.source.user_agent),
                 elastic=self.elastic,
                 llm=self.llm,
                 output_dir=self._job_dir(job),
