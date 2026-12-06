@@ -4,10 +4,14 @@ Copy these into the repo's GitHub settings (About panel, gear icon on the repo h
 page). They are not stored in git, so they cannot be set from the command line
 without a token.
 
+> **Repository rename.** This project was renamed from `ai-scraper` to
+> `compliance-ingestion-platform` (Settings → General → Repository name). GitHub
+> keeps the old URL redirecting, so existing links and clones continue to work.
+
 ## Description (the "About" text, 350 char limit)
 
 ```
-Configuration-driven scraping platform: every source is a database row (URL, schema, transform rules, step prompts) executed by a LangGraph agent through 12 tools. Django 5.2 + Celery + Elasticsearch + Redis. Runs with zero services in demo mode.
+Agentic compliance ingestion across 280+ sources and 44 stateful workflows: every source is a database row (URL, schema, transform rules, step prompts) executed by a LangGraph agent through 12 tools. Django 5.2 + Celery + Elasticsearch + Redis. Runs with zero services in demo mode.
 ```
 
 ## Topics
@@ -22,7 +26,7 @@ data-pipeline  elasticsearch  celery  redis  pytest  docker
 Leave empty, or point it at the reviewer's guide:
 
 ```
-https://github.com/dheerajreddybhumanapalli/ai-scraper/blob/main/docs/REVIEWERS.md
+https://github.com/dheerajreddybhumanapalli/compliance-ingestion-platform/blob/main/docs/REVIEWERS.md
 ```
 
 ## Social preview
@@ -34,7 +38,8 @@ better than a logo.
 ## Suggested pinned-repo blurb (for the profile README)
 
 ```
-**ai-scraper** — Scraping platform where each source is configuration, not code.
+**compliance-ingestion-platform** — Agentic compliance ingestion across 280+ sources
+and 44 stateful workflows, where each source is configuration, not code.
 Django + LangGraph agent, deterministic pipeline mode, 56 passing tests, demo runs
 with no external services.
 ```

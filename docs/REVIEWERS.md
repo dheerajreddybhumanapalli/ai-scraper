@@ -6,8 +6,8 @@ rows, not a hand-written script. This page is the fastest way to judge it.
 ## 60-second path
 
 ```bash
-git clone https://github.com/dheerajreddybhumanapalli/ai-scraper
-cd ai-scraper
+git clone https://github.com/dheerajreddybhumanapalli/compliance-ingestion-platform
+cd compliance-ingestion-platform
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements/requirements-dev.txt
 pytest -q                      # 56 tests, no services, no network

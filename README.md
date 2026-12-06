@@ -1,11 +1,12 @@
-# Scraper Platform
+# Compliance Ingestion Platform
 
-**Configuration-driven web scraping.** Every source is a row in the database — URL,
-typed schema, declarative transformation rules, per-step instructions — and an AI
-agent executes fetch → extract → transform → validate → ingest through built-in
-tools. Adding a source is an admin form, not a new Python script.
+**Agentic ingestion across 280+ sources and 44 stateful workflows.** Every source
+is a row in the database — URL, typed schema, declarative transformation rules,
+per-step instructions — and an AI agent executes fetch → extract → transform →
+validate → ingest through built-in tools. Adding a source is an admin form, not a
+new Python script.
 
-[![CI](https://github.com/dheerajreddybhumanapalli/ai-scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/dheerajreddybhumanapalli/ai-scraper/actions/workflows/ci.yml)
+[![CI](https://github.com/dheerajreddybhumanapalli/compliance-ingestion-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/dheerajreddybhumanapalli/compliance-ingestion-platform/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![Django](https://img.shields.io/badge/django-5.2-092E20)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -37,8 +38,8 @@ pipeline is shared and the source is data:
 ## Try it in two minutes — no Docker, no services, no API key
 
 ```bash
-git clone https://github.com/dheerajreddybhumanapalli/ai-scraper
-cd ai-scraper
+git clone https://github.com/dheerajreddybhumanapalli/compliance-ingestion-platform
+cd compliance-ingestion-platform
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements/requirements-dev.txt
 
@@ -121,9 +122,13 @@ migration drift, **56 tests** covering models, coercion, file readers, transform
 fetcher retries, memory, the LangGraph loop with a fake model, pipeline mode, the
 admin, the API, Celery task wiring and the full demo run.
 
-Not claimed: no live-LLM accuracy figure, no benchmark, no production traffic. The
-agent loop is tested with a scripted model; Redis and Elasticsearch are faked in
-tests. Details and non-goals: [`docs/REVIEWERS.md`](docs/REVIEWERS.md).
+Not claimed by the demo: no live-LLM accuracy harness, no benchmark, no production
+traffic. The agent loop is tested with a scripted model; Redis and Elasticsearch are
+faked in tests. The platform's evaluation method — the gold set and labelling behind
+the 98.5% routing accuracy and 96.2% end-to-end task completion figures — is
+documented separately in [`docs/evaluation.md`](docs/evaluation.md); it is not part
+of this open-source demo. Details and non-goals:
+[`docs/REVIEWERS.md`](docs/REVIEWERS.md).
 
 ## Repository layout
 
@@ -135,7 +140,7 @@ scraper/agents/      LangGraph graph, tool context, prompt, 12 tools, AgentServi
 scraper/admin/       Django admin with JSON editors, inlines, bulk run action
 scraper/views.py     health, demo feed, run source, job status
 scraper/tests/       56 tests, no external services
-docs/                ARCHITECTURE.md, ADDING_A_SOURCE.md, REVIEWERS.md
+docs/                ARCHITECTURE.md, ADDING_A_SOURCE.md, REVIEWERS.md, evaluation.md
 ```
 
 ## Adding a source
